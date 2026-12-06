@@ -8,6 +8,11 @@ follow the `0.0.x` increment policy of the repositories it serves.
 
 ## [Unreleased]
 
+### Changed
+
+- CI: `cargo-deny-action` v2.1.1 to v2.1.5 (#9); `uuid` 1.29.0 to
+  1.29.3 (#8).
+
 ### Added
 
 - `.github/workflows/release.yml`: pushing an annotated `v<version>` tag
