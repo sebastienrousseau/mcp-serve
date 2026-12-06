@@ -8,6 +8,13 @@ follow the `0.0.x` increment policy of the repositories it serves.
 
 ## [Unreleased]
 
+### Added
+
+- `.github/workflows/release.yml`: pushing an annotated `v<version>` tag
+  that matches Cargo.toml publishes the crate to crates.io through Trusted
+  Publishing (OIDC), so no long-lived registry token is stored or used.
+  A version already on crates.io is skipped.
+
 ## [0.0.2] - 2026-11-13
 
 ### Added
