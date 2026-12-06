@@ -151,9 +151,10 @@ fn streamable_http_refuses_what_the_stateless_revision_forbids() {
     let r = server.send("GET", "/mcp", &[accept, STATELESS], "");
     assert_eq!(r.status, 405);
 
-    // A body that claims to be JSON and is not: 415 from the SDK.
+    // A body that claims to be JSON and is not: 400 from the SDK (rmcp
+    // 3.12 and later; earlier releases answered 415).
     let r = server.post_mcp(&[ACCEPT_BOTH, JSON, STATELESS], "{not json");
-    assert_eq!(r.status, 415);
+    assert_eq!(r.status, 400);
 }
 
 #[test]

@@ -15,6 +15,17 @@ follow the `0.0.x` increment policy of the repositories it serves.
   Publishing (OIDC), so no long-lived registry token is stored or used.
   A version already on crates.io is skipped.
 
+### Security
+
+- Dropped `chrono`, unmaintained with no patched release
+  (RUSTSEC-2026-0543): rmcp's floor is now 3.12 with default features
+  off, keeping `base64`, `macros` and `server`. `pin-project-lite` moves
+  off the yanked 0.2.16 to 0.2.19. The lockfile loses 15 packages and
+  gains 8 that rmcp 3.12 requires (jiff, jiff-core, jiff-static,
+  portable-atomic, portable-atomic-util, tinyvec, unicode-normalization,
+  unicode-general-category), approved by the maintainer on 2026-12-06.
+- rmcp 3.12 answers a malformed JSON body with 400 instead of 415.
+
 ## [0.0.2] - 2026-11-13
 
 ### Added

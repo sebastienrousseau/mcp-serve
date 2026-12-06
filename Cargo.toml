@@ -35,7 +35,7 @@ include = [
 # The official MCP SDK: protocol revisions 2024-11-05 through
 # 2026-07-28, stdio and streamable HTTP. The floor is the highest any
 # of the servers this crate was extracted from asks for (oxml-mcp).
-rmcp = { version = "3.6", features = ["server", "transport-io", "transport-streamable-http-server"] }
+rmcp = { version = "3.12", default-features = false, features = ["base64", "macros", "server", "transport-io", "transport-streamable-http-server"] }
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "io-std"] }
 tokio-util = "0.7"
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
@@ -47,7 +47,7 @@ uuid = { version = "1", features = ["v4"] }
 [dev-dependencies]
 # The client half of the SDK, so the tests can
 # hold a real session against a small server through a pipe.
-rmcp = { version = "3.6", features = ["client"] }
+rmcp = { version = "3.12", default-features = false, features = ["client"] }
 schemars = "1"
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "io-util", "time"] }
 
