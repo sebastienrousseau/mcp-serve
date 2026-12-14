@@ -28,7 +28,7 @@ env:
 jobs:
   ci:
     name: Rust CI
-    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@0e32d48f9ec5e8b684eb3fdd666c66e728eb9864 # main 2026-11-07
+    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@15f83af79eb458b313b6f9578c95dd49934c03ef # main 2026-11-07
     with:
       rust-version: stable
       run-clippy: true
